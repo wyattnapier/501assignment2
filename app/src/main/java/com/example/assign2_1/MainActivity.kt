@@ -12,12 +12,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -41,9 +42,13 @@ class MainActivity : ComponentActivity() {
                             color = Color.Green,
                             label = "Green",
                             modifier = Modifier.padding(16.dp, 8.dp).size(50.dp)
-                                .border(width = 2.dp, color = Color.Black, shape = CircleShape)
+                                .border(width = 1.dp, color = Color.Black)
                         )
-                        ColorCard(color = Color.Blue, label = "Blue")
+                        ColorCard(
+                            color = Color.Blue, label = "Blue", modifier = Modifier.clip(
+                                RoundedCornerShape(16.dp)
+                            )
+                        )
                     }
                 }
             }
@@ -69,7 +74,7 @@ fun GreetingPreview() {
 
 @Composable
 fun ColorCard(color: Color, label: String, modifier: Modifier = Modifier) {
-    Box(modifier = modifier.background(color = color).padding(32.dp).size(50.dp), contentAlignment = Alignment.Center) {
+    Box(modifier = modifier.background(color = color).padding(2.dp).size(50.dp), contentAlignment = Alignment.Center) {
         Text(text=label)
     }
 }
@@ -87,9 +92,13 @@ fun TestColorCard() {
         ColorCard(
             color = Color.Green,
             label = "Green",
-            modifier = Modifier.padding(16.dp, 8.dp).size(50.dp)
-                .border(width = 2.dp, color = Color.Black, shape = CircleShape)
+            modifier = Modifier.padding(16.dp, 20.dp).size(50.dp)
+                .border(width = 1.dp, color = Color.Black)
         )
-        ColorCard(color = Color.Blue, label = "Blue")
+        ColorCard(
+            color = Color.Blue, label = "Blue", modifier = Modifier.clip(
+                RoundedCornerShape(16.dp)
+            )
+        )
     }
 }
